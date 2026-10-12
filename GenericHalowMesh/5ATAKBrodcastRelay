@@ -1,0 +1,64 @@
+import configparser
+import socket
+import struct
+
+
+config = configparser.ConfigParser(
+    inline_comment_prefixes=("#", ";")
+)
+config.read("simple_atak_relay.ini")
+
+mesh_if = config["network"]["mesh_interface"]
+
+destinations = [
+    ip.strip()
+    for ip in config["destinations"]["ips"].splitlines()
+    if ip.strip()
+]
+
+endpoints = []
+for entry in config["atak_endpoints"]["groups"].splitlines():
+    entry = entry.strip()
+    if entry:
+        group, port = entry.rsplit(":", 1)
+        endpoints.append((group, int(port)))
+
+
+sockets = []
+send = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+for group, port in ATAK_ENDPOINTS:
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind(('', port))
+
+    mreq = struct.pack(
+        "4s4s",
+        socket.inet_aton(group),
+        socket.inet_aton(LAN_IP)
+    )
+
+    sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, mreq)
+
+    sockets.append((sock, port))
+
+    print(f"Listening {group}:{port}")
+
+print("Forwarding ATAK traffic to", DEST)
+
+while True:
+
+    for sock, port in sockets:
+
+        sock.settimeout(0.1)
+
+        try:
+            data, addr = sock.recvfrom(4096)
+
+            print(f"Packet {addr} → {DEST}:{port}")
+
+            send.sendto(data, (DEST, port))
+
+        except socket.timeout:
+            pass
