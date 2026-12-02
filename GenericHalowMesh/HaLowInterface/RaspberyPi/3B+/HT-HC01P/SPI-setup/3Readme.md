@@ -78,10 +78,24 @@ sudo nano /etc/babeld.conf
 Example configuration:
 
 ```text
-interface wlan2 type wireless
-interface eth0
+#### OLD ####
+#interface wlan2 type wireless
+#interface eth0
 
-redistribute ip 10.10.100.0/24
+#redistribute ip 10.10.100.0/24
+#### END OLD ####
+interface wlan1 type wireless
+interface wlan2 type wireless
+interface ygg-gre-1 type tunnel hello-interval 20 update-interval 60
+
+# only learn client subnets from neighbors
+in ip 10.10.0.0/16 allow
+in deny
+
+# announce only this node's client subnet (the connected eth0 route)
+redistribute proto 2 ip 10.10.100.0/24 allow
+redistribute local deny
+redistribute deny
 ```
 
 This configures Babel on the HaLow and Ethernet interfaces and requests redistribution of the example Ethernet subnet.
@@ -225,8 +239,8 @@ Use:
 interface=eth0
 bind-interfaces
 
-dhcp-range=10.10.100.2,10.10.100.2,255.255.255.0,1m
-dhcp-option=3,10.10.100.1
+dhcp-range=10.10.101.2,10.10.101.2,255.255.255.0,1m
+dhcp-option=3,10.10.101.1
 ```
 
 This configuration:

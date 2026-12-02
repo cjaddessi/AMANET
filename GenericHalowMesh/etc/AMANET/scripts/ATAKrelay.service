@@ -1,0 +1,10 @@
+[Unit]
+Description=ATAK Relay Script
+After=babeld.service
+Wants=babeld.service
+
+[Service]
+ExecStart=python /etc/AMANET/scripts/ATAKrelay.py
+
+[Install]
+WantedBy=multi-user.target

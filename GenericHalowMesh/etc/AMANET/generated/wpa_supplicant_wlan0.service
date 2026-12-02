@@ -1,0 +1,15 @@
+[Unit]
+Description=Wlan0 Internet Facing interface
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/wpa_supplicant -c /etc/AMANET/generated/wlan0.conf -i wlan0
+ExecStartPost=/usr/sbin/dhcpcd wlan0
+ExecStopPost=/usr/sbin/dhcpcd -k wlan0
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

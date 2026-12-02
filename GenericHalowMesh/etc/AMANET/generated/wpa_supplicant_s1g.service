@@ -1,0 +1,18 @@
+[Unit]
+Description=Morse Micro 802.11ah S1G Mesh
+After=network-pre.target
+Wants=network-pre.target
+Before=babeld.service
+
+[Service]
+Type=simple
+
+ExecStartPre=/bin/sleep 15
+ExecStart=/usr/local/sbin/wpa_supplicant_s1g -D nl80211 -i wlan2 -c /etc/AMANET/generated/wpa_supplicant_s1g.conf
+ExecStartPre=/sbin/sysctl -w net.ipv6.conf.wlan2.addr_gen_mode=0
+
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

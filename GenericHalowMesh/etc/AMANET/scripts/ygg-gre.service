@@ -1,0 +1,13 @@
+[Unit]
+Description=GRE tunnels over Yggdrasil
+After=yggdrasil.service
+Wants=yggdrasil.service
+Before=babeld.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/etc/AMANET/scripts/ygg-gre-up.sh
+
+[Install]
+WantedBy=multi-user.target

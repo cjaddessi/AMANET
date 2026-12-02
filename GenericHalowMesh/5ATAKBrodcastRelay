@@ -7,11 +7,11 @@ import struct
 config = configparser.ConfigParser(
     inline_comment_prefixes=("#", ";")
 )
-config.read("simple_atak_relay.ini")
+config.read("/etc/AMANET/generated/simple_atak_relay.ini")
 
-mesh_if = config["network"]["mesh_interface"]
+# mesh_if = config["network"]["mesh_interface"]
 lan_if = config["network"]["lan_interface"]
-lan_subnet_base = config["network"]["lan_subnet_base"]
+#lan_subnet_base = config["network"]["lan_subnet_base"]
 
 destinations = [
     ip.strip()

@@ -1,0 +1,17 @@
+[Unit]
+Description=2.4Ghz Mesh
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=simple
+
+ExecStartPre=/bin/sleep 15
+ExecStart=wpa_supplicant  -D nl80211 -i wlan1 -c /etc/AMANET/generated/wpa_supplicant_24ghz.conf
+ExecStartPre=/sbin/sysctl -w net.ipv6.conf.wlan1.addr_gen_mode=0
+
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

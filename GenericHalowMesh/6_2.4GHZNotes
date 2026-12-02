@@ -1,20 +1,20 @@
 sudo systemctl stop wpa_supplicant
 sudo systemctl mask wpa_supplicant
-reboot (via power off power on)
+#reboot (via power off power on)
 
 sudo nano wpa_supplicant_wlan1.conf 
 
+ctrl_interface=DIR=/run/wpa_supplicant-mesh GROUP=netdev
+update_config=0
+country=US
+
 network={
-    ssid="battlemesh"
+    ssid="testnetwork"
     mode=5
     frequency=2437
-
-    key_mgmt=SAE
-    sae_password="REPLACE_WITH_YOUR_SHARED_PASSWORD"
-    pairwise=CCMP
-    group=CCMP
-    ieee80211w=2
+    key_mgmt=NONE
 }
+
 
 sudo /usr/sbin/wpa_supplicant -D nl80211 -i wlan1 -c /home/nodeuser/morse_mesh_config/wpa_supplicant_wlan1.conf -dd
 

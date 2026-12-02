@@ -238,8 +238,8 @@ network={
     key_mgmt=SAE
     mode=5
 
-    channel=46
-    op_class=69
+    channel=39
+    op_class=68
     country="US"
 
     s1g_prim_chwidth=0

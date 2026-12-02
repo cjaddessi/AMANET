@@ -205,19 +205,19 @@ Do not continue until pings get replies. The first few may be lost.
 
 ## 6. GRE tunnel (one per field/core pair)
 
-Gather, for each pair: the field node's Yggdrasil address (`FIELD_YGG`) and the core's (`CORE_YGG`).
+Gather, for each pair: the field node's Yggdrasil address (`$FIELD_YGG`) and the core's (`$CORE_YGG`).
 
 **On the field node:**
 
 ```bash
-sudo ip link add ygg-gre type ip6gre local FIELD_YGG remote CORE_YGG
+sudo ip link add ygg-gre type ip6gre local $FIELD_YGG remote $CORE_YGG
 sudo ip link set ygg-gre multicast on mtu 1280 up
 ```
 
 **On the core** (repeat per field node, with a unique name each time):
 
 ```bash
-sudo ip link add ygg-gre-f01 type ip6gre local CORE_YGG remote FIELD_YGG
+sudo ip link add ygg-gre-f01 type ip6gre local $CORE_YGG remote $FIELD_YGG
 sudo ip link set ygg-gre-f01 multicast on mtu 1280 up
 ```
 
@@ -240,7 +240,8 @@ Ping across the tunnel itself (this tests GRE with Babel still out of the pictur
 
 ```bash
 ping -6 -c 6 -W 10 -I ygg-gre fe80::XXXX:XXXX
-```
+```ip link show ygg-gre                 # flags include POINTOPOINT,MULTICAST,UP,LOWER_UP and mtu 1280
+ip -6 addr show ygg-gre              # has an fe80:: link-local address
 
 You can ignore the "may require ifname or scope-id" warning. Replies mean the whole chain works. Optionally watch the packets arrive on the far end with `sudo tcpdump -ni ygg-gre icmp6`.
 
@@ -382,7 +383,7 @@ while read -r IF REMOTE; do
   ip link show "$IF" >/dev/null 2>&1 && ip link del "$IF"
   ip link add "$IF" type ip6gre local "$LOCAL" remote "$REMOTE"
   ip link set "$IF" multicast on mtu 1280 up
-done < /etc/ygg-gre.conf
+done < /etc/AMANET/generated/ygg-gre.conf
 ```
 
 `/etc/systemd/system/ygg-gre.service`:
